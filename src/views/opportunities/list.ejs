@@ -1,0 +1,40 @@
+<%- include('../partials/list', {
+    title: 'Opportunities',
+    entityName: 'Opportunity',
+    createUrl: '/web/opportunities/new',
+    editUrl: '/web/opportunities/edit',
+    deleteUrl: '/api/opportunities',
+    columns: [
+        { field: 'Name', label: 'Name' },
+        { field: 'AccountName', label: 'Account' },
+        { field: 'Amount', label: 'Amount' },
+        { field: 'Stage', label: 'Stage' },
+        { field: 'CloseDate', label: 'Close Date' },
+        { field: 'Probability', label: 'Probability %' }
+    ],
+    filters: [
+        {
+            name: 'stage',
+            label: 'Stage',
+            options: [
+                { value: 'Prospecting', label: 'Prospecting' },
+                { value: 'Qualification', label: 'Qualification' },
+                { value: 'Proposal', label: 'Proposal' },
+                { value: 'Negotiation', label: 'Negotiation' },
+                { value: 'Closed Won', label: 'Closed Won' },
+                { value: 'Closed Lost', label: 'Closed Lost' }
+            ]
+        },
+        {
+            name: 'accountId',
+            label: 'Account',
+            options: accounts.map(account => ({
+                value: account.AccountID,
+                label: account.AccountName
+            }))
+        }
+    ],
+    records: opportunities,
+    pagination: pagination,
+    currentPage: 'opportunities'
+}) %>

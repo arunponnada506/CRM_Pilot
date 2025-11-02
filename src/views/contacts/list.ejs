@@ -1,0 +1,39 @@
+<%- include('../partials/list', {
+    title: 'Contacts',
+    entityName: 'Contact',
+    createUrl: '/web/contacts/new',
+    editUrl: '/web/contacts/edit',
+    deleteUrl: '/api/contacts',
+    columns: [
+        { field: 'FirstName', label: 'First Name' },
+        { field: 'LastName', label: 'Last Name' },
+        { field: 'Email', label: 'Email' },
+        { field: 'Phone', label: 'Phone' },
+        { field: 'Title', label: 'Title' },
+        { field: 'AccountName', label: 'Account' }
+    ],
+    filters: [
+        {
+            name: 'accountId',
+            label: 'Account',
+            options: accounts.map(account => ({
+                value: account.AccountID,
+                label: account.AccountName
+            }))
+        },
+        {
+            name: 'department',
+            label: 'Department',
+            options: [
+                { value: 'Sales', label: 'Sales' },
+                { value: 'Marketing', label: 'Marketing' },
+                { value: 'Engineering', label: 'Engineering' },
+                { value: 'Support', label: 'Support' },
+                { value: 'Management', label: 'Management' }
+            ]
+        }
+    ],
+    records: contacts,
+    pagination: pagination,
+    currentPage: 'contacts'
+}) %>

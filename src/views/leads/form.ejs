@@ -1,0 +1,83 @@
+<%- include('../partials/form', {
+    title: entity ? 'Edit Lead' : 'Create Lead',
+    submitLabel: entity ? 'Update Lead' : 'Create Lead',
+    method: entity ? 'PUT' : 'POST',
+    submitUrl: entity ? `/api/leads/${entity.id}` : '/api/leads',
+    successUrl: '/web/leads',
+    cancelUrl: '/web/leads',
+    fields: [
+        {
+            name: 'FirstName',
+            label: 'First Name',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'LastName',
+            label: 'Last Name',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'Company',
+            label: 'Company',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'Email',
+            label: 'Email',
+            type: 'email',
+            required: true
+        },
+        {
+            name: 'Phone',
+            label: 'Phone',
+            type: 'tel',
+            pattern: '[0-9+\\-\\(\\) ]+'
+        },
+        {
+            name: 'Status',
+            label: 'Status',
+            type: 'select',
+            required: true,
+            options: [
+                { value: 'New', label: 'New' },
+                { value: 'Contacted', label: 'Contacted' },
+                { value: 'Qualified', label: 'Qualified' },
+                { value: 'Lost', label: 'Lost' }
+            ]
+        },
+        {
+            name: 'LeadSource',
+            label: 'Lead Source',
+            type: 'select',
+            required: true,
+            options: [
+                { value: 'Web', label: 'Web' },
+                { value: 'Phone', label: 'Phone' },
+                { value: 'Referral', label: 'Referral' },
+                { value: 'Other', label: 'Other' }
+            ]
+        },
+        {
+            name: 'Industry',
+            label: 'Industry',
+            type: 'select',
+            options: [
+                { value: 'Technology', label: 'Technology' },
+                { value: 'Finance', label: 'Finance' },
+                { value: 'Healthcare', label: 'Healthcare' },
+                { value: 'Manufacturing', label: 'Manufacturing' },
+                { value: 'Retail', label: 'Retail' }
+            ]
+        },
+        {
+            name: 'Description',
+            label: 'Description',
+            type: 'textarea'
+        }
+    ],
+    entity: entity || {},
+    currentPage: 'leads'
+}) %>

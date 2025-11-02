@@ -1,0 +1,40 @@
+<%- include('../partials/list', {
+    title: 'Leads',
+    entityName: 'Lead',
+    createUrl: '/web/leads/new',
+    editUrl: '/web/leads/edit',
+    deleteUrl: '/api/leads',
+    columns: [
+        { field: 'FirstName', label: 'First Name' },
+        { field: 'LastName', label: 'Last Name' },
+        { field: 'Company', label: 'Company' },
+        { field: 'Email', label: 'Email' },
+        { field: 'Status', label: 'Status' },
+        { field: 'LeadSource', label: 'Source' }
+    ],
+    filters: [
+        {
+            name: 'status',
+            label: 'Status',
+            options: [
+                { value: 'New', label: 'New' },
+                { value: 'Contacted', label: 'Contacted' },
+                { value: 'Qualified', label: 'Qualified' },
+                { value: 'Lost', label: 'Lost' }
+            ]
+        },
+        {
+            name: 'source',
+            label: 'Source',
+            options: [
+                { value: 'Web', label: 'Web' },
+                { value: 'Phone', label: 'Phone' },
+                { value: 'Referral', label: 'Referral' },
+                { value: 'Other', label: 'Other' }
+            ]
+        }
+    ],
+    records: leads,
+    pagination: pagination,
+    currentPage: 'leads'
+}) %>

@@ -1,0 +1,52 @@
+<%- include('../partials/form', {
+    title: entity ? 'Edit Account' : 'Create Account',
+    submitLabel: entity ? 'Update Account' : 'Create Account',
+    method: entity ? 'PUT' : 'POST',
+    submitUrl: entity ? `/api/accounts/${entity.id}` : '/api/accounts',
+    successUrl: '/web/accounts',
+    cancelUrl: '/web/accounts',
+    fields: [
+        {
+            name: 'AccountName',
+            label: 'Account Name',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'Industry',
+            label: 'Industry',
+            type: 'select',
+            options: [
+                { value: 'Technology', label: 'Technology' },
+                { value: 'Finance', label: 'Finance' },
+                { value: 'Healthcare', label: 'Healthcare' },
+                { value: 'Manufacturing', label: 'Manufacturing' },
+                { value: 'Retail', label: 'Retail' }
+            ]
+        },
+        {
+            name: 'AnnualRevenue',
+            label: 'Annual Revenue',
+            type: 'number',
+            hint: 'Enter the annual revenue in dollars'
+        },
+        {
+            name: 'NumberOfEmployees',
+            label: 'Number of Employees',
+            type: 'number'
+        },
+        {
+            name: 'Website',
+            label: 'Website',
+            type: 'url',
+            hint: 'Enter the company website URL'
+        },
+        {
+            name: 'Description',
+            label: 'Description',
+            type: 'textarea'
+        }
+    ],
+    entity: entity || {},
+    currentPage: 'accounts'
+}) %>

@@ -1,0 +1,30 @@
+<%- include('partials/list', {
+    title: 'Accounts',
+    entityName: 'Account',
+    createUrl: '/web/accounts/new',
+    editUrl: '/web/accounts/edit',
+    deleteUrl: '/api/accounts',
+    columns: [
+        { field: 'AccountName', label: 'Name' },
+        { field: 'Industry', label: 'Industry' },
+        { field: 'AnnualRevenue', label: 'Annual Revenue' },
+        { field: 'NumberOfEmployees', label: 'Employees' },
+        { field: 'Website', label: 'Website' }
+    ],
+    filters: [
+        {
+            name: 'industry',
+            label: 'Industry',
+            options: [
+                { value: 'Technology', label: 'Technology' },
+                { value: 'Finance', label: 'Finance' },
+                { value: 'Healthcare', label: 'Healthcare' },
+                { value: 'Manufacturing', label: 'Manufacturing' },
+                { value: 'Retail', label: 'Retail' }
+            ]
+        }
+    ],
+    records: accounts,
+    pagination: pagination,
+    currentPage: 'accounts'
+}) %>

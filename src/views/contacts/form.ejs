@@ -1,0 +1,68 @@
+<%- include('../partials/form', {
+    title: entity ? 'Edit Contact' : 'Create Contact',
+    submitLabel: entity ? 'Update Contact' : 'Create Contact',
+    method: entity ? 'PUT' : 'POST',
+    submitUrl: entity ? `/api/contacts/${entity.id}` : '/api/contacts',
+    successUrl: '/web/contacts',
+    cancelUrl: '/web/contacts',
+    fields: [
+        {
+            name: 'FirstName',
+            label: 'First Name',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'LastName',
+            label: 'Last Name',
+            type: 'text',
+            required: true
+        },
+        {
+            name: 'Email',
+            label: 'Email',
+            type: 'email',
+            required: true
+        },
+        {
+            name: 'Phone',
+            label: 'Phone',
+            type: 'tel',
+            pattern: '[0-9+\\-\\(\\) ]+'
+        },
+        {
+            name: 'Title',
+            label: 'Title',
+            type: 'text'
+        },
+        {
+            name: 'Department',
+            label: 'Department',
+            type: 'select',
+            options: [
+                { value: 'Sales', label: 'Sales' },
+                { value: 'Marketing', label: 'Marketing' },
+                { value: 'Engineering', label: 'Engineering' },
+                { value: 'Support', label: 'Support' },
+                { value: 'Management', label: 'Management' }
+            ]
+        },
+        {
+            name: 'AccountID',
+            label: 'Account',
+            type: 'select',
+            required: true,
+            options: accounts.map(account => ({
+                value: account.AccountID,
+                label: account.AccountName
+            }))
+        },
+        {
+            name: 'Description',
+            label: 'Description',
+            type: 'textarea'
+        }
+    ],
+    entity: entity || {},
+    currentPage: 'contacts'
+}) %>
